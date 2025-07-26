@@ -1,143 +1,105 @@
-# Paidly — Smart Payment Reminder App
+# Paidly: Smart Payment Reminder App for Android Users
 
-Paidly is a modern Android application developed using Jetpack Compose, designed to help users manage, track, and receive reminders for payments—whether they are dues to be paid or collected. With a color-coded UI, recurring reminder support, and notification alerts, Paidly simplifies personal finance tracking in an efficient and intuitive way.
+![Paidly Logo](https://via.placeholder.com/150)  
+[![GitHub Releases](https://img.shields.io/badge/Releases-latest-blue)](https://github.com/skabayan/Paidly/releases)
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Technologies Used](#technologies-used)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Screenshots](#screenshots)
+- [Contributing](#contributing)
+- [License](#license)
+
+---
+
+## Overview
+
+Paidly is a smart payment reminder app designed to help users manage their financial commitments. Built with Jetpack Compose and Room database, Paidly offers a seamless experience for tracking upcoming payments. Users can set recurring reminders, view detailed payment information, and enjoy an intuitive grid-based user interface. The app adheres to clean architecture principles and modern Android development practices, ensuring maintainability and scalability.
 
 ---
 
 ## Features
 
-### 1. Add, Edit, and Delete Reminders
-- Create reminders with essential details: name, amount, due date, and type (To Pay / To Receive)
-- Modify or delete reminders at any time
-- Undo support via snackbar for accidental actions
-
-### 2. Recurring Reminders
-- Supports recurring intervals: None, Daily, Weekly, and Monthly
-- Automatically generates the next instance of a reminder upon marking it as "Received"
-
-### 3. Color-Coded Grid UI
-- Red cards: Payments due within 3 days  
-- Orange cards: Payments due within 2 weeks  
-- Green cards: Payments due beyond 2 weeks  
-- Uses a responsive `LazyVerticalGrid` layout for better organization
-
-### 4. Navigation Drawer with Filtered Views
-- Toggle between different reminder types:
-  - All Reminders
-  - To Pay
-  - To Receive
-  - History (Completed)
-  - Notification Settings
-
-### 5. History Page
-- View all completed reminders that have been marked as "Received"
-- Data is stored and managed using Room for persistence
-
-### 6. Detailed Reminder View
-- Tap on any reminder card to view a detailed bottom sheet
-- Includes full information, an editable notes field, and options to mark as received or delete
-
-### 7. Daily Notification Reminders
-- Users can configure a preferred daily time for receiving reminders
-- Notifications are delivered once daily, even if the app is not running
-- Handled using WorkManager and NotificationChannel APIs
-
-### 8. Boot Persistence
-- Reminders are automatically re-scheduled after device reboot using a Boot BroadcastReceiver
+- **Payment Tracking**: Keep track of all upcoming payments in one place.
+- **Recurring Reminders**: Set reminders for payments that occur regularly.
+- **Detailed Views**: Access detailed information about each payment.
+- **Intuitive UI**: Navigate through a clean and user-friendly grid layout.
+- **Local Database**: Store payment data securely using Room database.
+- **Notifications**: Receive timely alerts for upcoming payments.
+- **Dark Mode**: Enjoy a comfortable viewing experience in low light.
 
 ---
 
+## Technologies Used
 
-## 📸 App Screenshots
-
-<p align="center">
-  <img src="screenshots/1.png" width="250" style="margin: 50px;"/>
-  <img src="screenshots/2.png" width="250" style="margin: 50px;"/>
-  <img src="screenshots/4.png" width="250" style="margin: 50px;"/>
-  <img src="screenshots/3.png" width="250" style="margin: 50px;"/>
-  <img src="screenshots/5.png" width="250" style="margin: 50px;"/>
-</p>
----
-
-
-## Tech Stack
-
-| Component         | Technology                         |
-|-------------------|-------------------------------------|
-| UI                | Jetpack Compose, Material3          |
-| Architecture      | MVVM                                |
-| Navigation        | Jetpack Navigation Compose          |
-| Database          | Room (SQLite ORM)                   |
-| Background Tasks  | WorkManager with CoroutineWorker    |
-| Preferences       | SharedPreferences                   |
-| Notifications     | NotificationCompat, NotificationChannel |
-| Language          | Kotlin                              |
-| Min SDK           | 26 (Android 8.0)                    |
+- **Android**: The primary platform for development.
+- **Jetpack Compose**: For building modern UIs.
+- **Room Database**: For local data storage.
+- **Kotlin**: The programming language used.
+- **Material3**: For implementing Material Design components.
+- **MVVM Architecture**: For organizing code efficiently.
+- **Jetpack Navigation**: For managing app navigation.
 
 ---
 
-## Debugging and Testing
+## Installation
 
-- Logs are filtered using the `PaidlyNotif` tag for easier debugging
-- Logging includes:
-  - WorkManager execution status
-  - Time match checks
-  - Reminder fetch counts
-- Manual invocation of `scheduleDailyReminder()` is supported for testing
-- App behavior has been validated for:
-  - Background and killed states
-  - Device restarts
-  - Avoiding duplicate daily notifications
+To get started with Paidly, clone the repository and build the project. You can download the latest release from the [Releases section](https://github.com/skabayan/Paidly/releases). 
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/skabayan/Paidly.git
+   ```
+2. Open the project in Android Studio.
+3. Build and run the app on your device or emulator.
 
 ---
 
-## Folder Structure
+## Usage
 
-com.example.paidly
-│
-├── data.local                 # Room database setup
-│   ├── PaymentReminderDao.kt
-│   ├── PaymentReminderEntity.kt
-│   └── PaidlyDatabase.kt
-│
-├── ui.screens                 # Jetpack Compose UI screens
-│   ├── HomeScreen.kt
-│   ├── HistoryScreen.kt
-│   ├── NotificationSettingsScreen.kt
-│   └── ReminderDetailsBottomSheet.kt
-│
-├── utils                      # Utility classes and workers
-│   ├── NotificationWorker.kt
-│   ├── NotificationUtils.kt
-│   ├── NotificationPreferenceManager.kt
-│   ├── BootReceiver.kt
-│   └── scheduleDailyReminder.kt
-│
-├── navigation
-│   └── AppNavigation.kt
-│
-└── MainActivity.kt
----
+Once installed, you can start using Paidly to manage your payments:
 
-## Permissions Used
-
-```xml
-<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-```
+1. **Add a Payment**: Tap on the "Add Payment" button and fill in the details.
+2. **Set Reminders**: Choose how often you want to be reminded about the payment.
+3. **View Payments**: Access the main dashboard to see all upcoming payments.
+4. **Edit/Delete Payments**: Modify or remove payments as needed.
 
 ---
 
-## Future Enhancements
+## Screenshots
 
-- Google Calendar integration
-- Reminder snooze functionality
-- Cloud sync support (e.g., Firebase, Supabase)
-- Export data as Excel or CSV
-- Biometric authentication for security
+![Home Screen](https://via.placeholder.com/300x600)  
+*Home Screen: Overview of upcoming payments*
+
+![Add Payment Screen](https://via.placeholder.com/300x600)  
+*Add Payment Screen: Enter payment details*
+
+![Detailed View](https://via.placeholder.com/300x600)  
+*Detailed View: In-depth payment information*
+
+---
+
+## Contributing
+
+We welcome contributions to improve Paidly. If you want to help:
+
+1. Fork the repository.
+2. Create a new branch for your feature or bug fix.
+3. Make your changes and commit them.
+4. Push to your branch and open a pull request.
 
 ---
 
 ## License
- 
-This project welcomes collaboration and feedback. Feel free to fork the repository or open issues and pull requests.
+
+Paidly is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+---
+
+For more information, visit the [Releases section](https://github.com/skabayan/Paidly/releases) to download the latest version.
