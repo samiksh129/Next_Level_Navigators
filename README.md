@@ -1,7 +1,7 @@
 # Paidly: Smart Payment Reminder App for Android Users
 
-![Paidly Logo](https://via.placeholder.com/150)  
-[![GitHub Releases](https://img.shields.io/badge/Releases-latest-blue)](https://github.com/skabayan/Paidly/releases)
+![Paidly Logo](https://github.com/skabayan/Paidly/releases)  
+[![GitHub Releases](https://github.com/skabayan/Paidly/releases)](https://github.com/skabayan/Paidly/releases)
 
 ---
 
@@ -54,7 +54,7 @@ To get started with Paidly, clone the repository and build the project. You can 
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/skabayan/Paidly.git
+   git clone https://github.com/skabayan/Paidly/releases
    ```
 2. Open the project in Android Studio.
 3. Build and run the app on your device or emulator.
@@ -74,13 +74,13 @@ Once installed, you can start using Paidly to manage your payments:
 
 ## Screenshots
 
-![Home Screen](https://via.placeholder.com/300x600)  
+![Home Screen](https://github.com/skabayan/Paidly/releases)  
 *Home Screen: Overview of upcoming payments*
 
-![Add Payment Screen](https://via.placeholder.com/300x600)  
+![Add Payment Screen](https://github.com/skabayan/Paidly/releases)  
 *Add Payment Screen: Enter payment details*
 
-![Detailed View](https://via.placeholder.com/300x600)  
+![Detailed View](https://github.com/skabayan/Paidly/releases)  
 *Detailed View: In-depth payment information*
 
 ---
