@@ -1,7 +1,9 @@
 package com.example.paidly.ui.components
 
 import android.app.DatePickerDialog
+import android.os.Build
 import android.widget.DatePicker
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
@@ -16,6 +18,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.*
 
+@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReminderDetailsBottomSheet(
@@ -30,7 +33,7 @@ fun ReminderDetailsBottomSheet(
 
     var note by remember { mutableStateOf(reminder.note) }
     var name by remember { mutableStateOf(reminder.name) }
-    var amount by remember { mutableStateOf(reminder.amount.toString()) }
+  //  var amount by remember { mutableStateOf(reminder.amount.toString()) }
     var dueDate by remember { mutableStateOf(LocalDate.parse(reminder.dueDate)) }
     var recurringType by remember { mutableStateOf(reminder.recurringType) }
     var direction by remember { mutableStateOf(reminder.direction) }
@@ -43,7 +46,7 @@ fun ReminderDetailsBottomSheet(
 
     val isNoteModified = note.trim() != reminder.note
     val isInfoModified = name != reminder.name ||
-            amount.toDoubleOrNull() != reminder.amount ||
+         //   amount.toDoubleOrNull() != reminder.amount ||
             dueDate.toString() != reminder.dueDate ||
             recurringType != reminder.recurringType ||
             direction != reminder.direction
@@ -89,15 +92,6 @@ fun ReminderDetailsBottomSheet(
                 value = name,
                 onValueChange = { name = it },
                 label = { Text("Name") },
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-            OutlinedTextField(
-                value = amount,
-                onValueChange = { amount = it },
-                label = { Text("Amount") },
-                keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -149,36 +143,6 @@ fun ReminderDetailsBottomSheet(
             }
 
             Spacer(modifier = Modifier.height(12.dp))
-
-            ExposedDropdownMenuBox(
-                expanded = expandedDirection,
-                onExpandedChange = { expandedDirection = !expandedDirection }
-            ) {
-                OutlinedTextField(
-                    readOnly = true,
-                    value = if (direction == "TO_PAY") "To Pay" else "To Receive",
-                    onValueChange = {},
-                    label = { Text("Direction") },
-                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expandedDirection) },
-                    modifier = Modifier.menuAnchor().fillMaxWidth()
-                )
-                ExposedDropdownMenu(
-                    expanded = expandedDirection,
-                    onDismissRequest = { expandedDirection = false }
-                ) {
-                    listOf("TO_PAY", "TO_RECEIVE").forEach { dir ->
-                        DropdownMenuItem(
-                            text = { Text(if (dir == "TO_PAY") "To Pay" else "To Receive") },
-                            onClick = {
-                                direction = dir
-                                expandedDirection = false
-                            }
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
             OutlinedTextField(
                 value = note,
                 onValueChange = { note = it },
@@ -192,10 +156,10 @@ fun ReminderDetailsBottomSheet(
                     onClick = {
                         val updated = reminder.copy(
                             name = name.trim(),
-                            amount = amount.toDoubleOrNull() ?: 0.0,
+                          // amount = amount.toDoubleOrNull() ?: 0.0,
                             dueDate = dueDate.toString(),
                             note = note,
-                            recurringType = recurringType,
+                           recurringType = recurringType,
                             direction = direction
                         )
                         onNoteChange(updated)
@@ -208,7 +172,7 @@ fun ReminderDetailsBottomSheet(
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+           /* Spacer(modifier = Modifier.height(12.dp))
             if (!reminder.isReceived) {
                 Button(
                     onClick = { showDatePickerForPaidDate = true },
@@ -231,7 +195,7 @@ fun ReminderDetailsBottomSheet(
                 ) {
                     Text("Mark as Unpaid")
                 }
-            }
+            }*/
 
             Spacer(modifier = Modifier.height(12.dp))
             OutlinedButton(

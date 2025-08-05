@@ -1,5 +1,7 @@
 package com.example.paidly.navigation
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -15,6 +17,7 @@ import com.example.paidly.ui.screens.NotificationSettingsScreen
 import com.example.paidly.ui.viewmodel.HomeViewModel
 import kotlinx.coroutines.launch
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun AppNavigation(
     viewModel: HomeViewModel,
@@ -23,14 +26,14 @@ fun AppNavigation(
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val coroutineScope = rememberCoroutineScope()
 
-    val drawerItems = listOf("All", "To Pay", "To Receive", "History", "Notification Settings")
+    val drawerItems = listOf("All", "History", "Notification Settings")
 
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
                 Text(
-                    text = "Paidly",
+                    text = "Event Reaminder",
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(16.dp)
                 )
@@ -43,8 +46,8 @@ fun AppNavigation(
                             coroutineScope.launch { drawerState.close() }
                             when (item) {
                                 "All" -> navController.navigate("home/ALL") { launchSingleTop = true }
-                                "To Pay" -> navController.navigate("home/TO_PAY") { launchSingleTop = true }
-                                "To Receive" -> navController.navigate("home/TO_RECEIVE") { launchSingleTop = true }
+//                               //"To Pay" -> navController.navigate("home/TO_PAY") { launchSingleTop = true }
+                               /// "To Receive" -> navController.navigate("home/TO_RECEIVE") { launchSingleTop = true }
                                 "History" -> navController.navigate(Screen.History.route) { launchSingleTop = true }
                                 "Notification Settings" -> navController.navigate("notification_settings") { launchSingleTop = true }
                             }

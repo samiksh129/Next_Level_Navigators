@@ -38,7 +38,7 @@ fun showDueNotification(context: Context, reminderName: String, reminderId: Int)
 
     val builder = NotificationCompat.Builder(context, CHANNEL_ID)
         .setSmallIcon(R.mipmap.ic_launcher) // You can use any drawable or mipmap icon
-        .setContentTitle("Payment Due Today")
+        .setContentTitle("Today's Reminders")
         .setContentText("Reminder: $reminderName")
         .setPriority(NotificationCompat.PRIORITY_HIGH)
         .setAutoCancel(true)

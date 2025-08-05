@@ -2,6 +2,7 @@ package com.example.paidly.ui.screens
 
 import android.app.DatePickerDialog
 import android.os.Build
+import android.util.EventLogTags
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -48,17 +49,16 @@ fun HomeScreen(
     val context = LocalContext.current
 
 
-
     val filteredReminders = when (filterType) {
-        "TO_PAY" -> reminders.filter { !it.isReceived && it.amount > 0 }
-        "TO_RECEIVE" -> reminders.filter { !it.isReceived && it.amount < 0 }
+        "Formal" -> reminders.filter { !it.isReceived && it.amount > 0 }
+        "Informal" -> reminders.filter { !it.isReceived && it.amount < 0 }
         else -> reminders.filter { !it.isReceived }
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Paidly") },
+                title = { Text("Event Reminder") },
                 navigationIcon = {
                     IconButton(onClick = { coroutineScope.launch { drawerState.open() } }) {
                         Icon(Icons.Default.Menu, contentDescription = "Menu")
@@ -101,12 +101,13 @@ fun HomeScreen(
     if (showSheet) {
         var name by remember { mutableStateOf("") }
         var amount by remember { mutableStateOf("") }
+       var D by remember { mutableStateOf("") }
         var date by remember { mutableStateOf(LocalDate.now()) }
         var recurrence by remember { mutableStateOf("None") }
-        var direction by remember { mutableStateOf("To Pay") }
+        var direction by remember { mutableStateOf("Formal") }
 
         val recurrenceOptions = listOf("None", "Daily", "Weekly", "Monthly")
-        val directions = listOf("To Pay", "To Receive")
+        val directions = listOf("Formal", "Informal")
 
         val isValid = name.isNotBlank() && (amount.toDoubleOrNull() ?: 0.0) != 0.0
 
@@ -121,16 +122,21 @@ fun HomeScreen(
                     label = { Text("Name") },
                     modifier = Modifier.fillMaxWidth()
                 )
-
                 Spacer(Modifier.height(12.dp))
                 OutlinedTextField(
                     value = amount,
                     onValueChange = { amount = it },
-                    label = { Text("Amount") },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                    label = { Text("Time") },
+                    modifier = Modifier.fillMaxWidth()
                 )
+                Spacer(Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = D,
+                   onValueChange = { D = it },
+                   label = { Text("Description") },
+                    modifier = Modifier.fillMaxWidth()
+                      )
+
 
                 Spacer(Modifier.height(12.dp))
                 val context = LocalContext.current
@@ -186,101 +192,102 @@ fun HomeScreen(
                     }
                 }
 
-                Spacer(Modifier.height(12.dp))
-                var typeExpanded by remember { mutableStateOf(false) }
-                ExposedDropdownMenuBox(
-                    expanded = typeExpanded,
-                    onExpandedChange = { typeExpanded = !typeExpanded }
-                ) {
-                    OutlinedTextField(
-                        value = direction,
-                        onValueChange = {},
-                        label = { Text("Payment Type") },
-                        readOnly = true,
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(typeExpanded) },
-                        modifier = Modifier.menuAnchor().fillMaxWidth()
-                    )
-                    ExposedDropdownMenu(
+                  /*  Spacer(Modifier.height(12.dp))
+                    var typeExpanded by remember { mutableStateOf(false) }
+                    ExposedDropdownMenuBox(
                         expanded = typeExpanded,
-                        onDismissRequest = { typeExpanded = false }
+                        onExpandedChange = { typeExpanded = !typeExpanded }
                     ) {
-                        directions.forEach {
-                            DropdownMenuItem(
-                                text = { Text(it) },
-                                onClick = {
-                                    direction = it
-                                    typeExpanded = false
-                                }
-                            )
-                        }
-                    }
-                }
-
-                Spacer(Modifier.height(16.dp))
-                Button(
-                    onClick = {
-                        val amt = amount.toDoubleOrNull() ?: 0.0
-                        val signedAmount = if (direction == "To Receive") -amt else amt
-
-                        val reminder = PaymentReminderEntity(
-                            name = name,
-                            amount = signedAmount,
-                            dueDate = date.toString(),
-                            isReceived = false,
-                            status = PaymentStatus.FUTURE.name,
-                            personName = name.trim(),
-                            month = "${date.month.name} ${date.year}",
-                            recurringType = recurrence,
-                            note = "",
-                            direction = if (direction == "To Receive") "TO_RECEIVE" else "TO_PAY"
+                        OutlinedTextField(
+                            value = direction,
+                            onValueChange = {},
+                            // label = { Text("Payment Type") },
+                            readOnly = true,
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(typeExpanded) },
+                            modifier = Modifier.menuAnchor().fillMaxWidth()
                         )
-
-                        showSheet = false
-                        coroutineScope.launch {
-                            val inserted = viewModel.addReminderAndReturn(reminder)
-                            gridState.scrollToItem(0)
-                            val result = snackbarHostState.showSnackbar(
-                                message = "Reminder added",
-                                actionLabel = "UNDO",
-                                duration = SnackbarDuration.Short
-                            )
-                            if (result == SnackbarResult.ActionPerformed) {
-                                viewModel.deleteReminder(inserted)
+                        ExposedDropdownMenu(
+                            expanded = typeExpanded,
+                            onDismissRequest = { typeExpanded = false }
+                        ) {
+                           directions.forEach {
+                                DropdownMenuItem(
+                                    text = { Text(it) },
+                                    onClick = {
+                                        direction = it
+                                        typeExpanded = false
+                                    }
+                                )
                             }
                         }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = isValid // ✅ Disable if form invalid
-                ) {
-                    Text("Add")
+                    }*/
+
+                    Spacer(Modifier.height(16.dp))
+                    Button(
+                        onClick = {
+                            val amt = amount.toDoubleOrNull() ?: 0.0
+                            val signedAmount = if (direction == "Informal") -amt else amt
+
+                            val reminder = PaymentReminderEntity(
+                                name = name,
+                                amount = signedAmount,
+                                dueDate = date.toString(),
+                                isReceived = false,
+                                status = PaymentStatus.FUTURE.name,
+                                personName = name.trim(),
+                                month = "${date.month.name} ${date.year}",
+                                recurringType = recurrence,
+                                note = "",
+                               direction = if (direction == "Informal") "Informal" else "Formal"
+                            )
+
+                            showSheet = false
+                            coroutineScope.launch {
+                                val inserted = viewModel.addReminderAndReturn(reminder)
+                                gridState.scrollToItem(0)
+                                val result = snackbarHostState.showSnackbar(
+                                    message = "Reminder added",
+                                    actionLabel = "UNDO",
+                                    duration = SnackbarDuration.Short
+                                )
+                                if (result == SnackbarResult.ActionPerformed) {
+                                    viewModel.deleteReminder(inserted)
+                                }
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                         enabled = isValid // ✅ Disable if form invalid
+                    ) {
+                        Text("Add")
+                    }
                 }
             }
         }
-    }
 
-    selectedReminder?.let { reminder ->
-        ReminderDetailsBottomSheet(
-            reminder = reminder,
-            onDismiss = { selectedReminder = null },
-            onDelete = { rem ->
-                coroutineScope.launch {
-                    viewModel.deleteReminder(rem)
+        selectedReminder?.let { reminder ->
+            ReminderDetailsBottomSheet(
+                reminder = reminder,
+                onDismiss = { selectedReminder = null },
+                onDelete = { rem ->
+                    coroutineScope.launch {
+                        viewModel.deleteReminder(rem)
 
-                    val result = snackbarHostState.showSnackbar(
-                        message = "Reminder deleted",
-                        actionLabel = "UNDO",
-                        duration = SnackbarDuration.Short
-                    )
+                        val result = snackbarHostState.showSnackbar(
+                            message = "Reminder deleted",
+                            actionLabel = "UNDO",
+                            duration = SnackbarDuration.Short
+                        )
 
-                    if (result == SnackbarResult.ActionPerformed) {
-                        viewModel.addReminder(rem)
+                        if (result == SnackbarResult.ActionPerformed) {
+                            viewModel.addReminder(rem)
+                        }
                     }
-                }
-            },
-            onMarkAsReceived = { rem, paidDate ->
-                viewModel.markAsReceived(rem, paidDate)
-            },
-            onNoteChange = { viewModel.updateReminder(it) }
-        )
+                },
+                onMarkAsReceived = { rem, paidDate ->
+                    viewModel.markAsReceived(rem, paidDate)
+                },
+                onNoteChange = { viewModel.updateReminder(it) }
+
+            )
+        }
     }
-}

@@ -52,7 +52,7 @@ fun HistoryScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Payment History") },
+                title = { Text("History") },
                 navigationIcon = {
                     IconButton(onClick = { coroutineScope.launch { drawerState.open() } }) {
                         Icon(Icons.Default.Menu, contentDescription = "Menu")
@@ -66,7 +66,7 @@ fun HistoryScreen(
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                label = { Text("Search by name, person, or amount") },
+                label = { Text("Search by name or Time") },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp)

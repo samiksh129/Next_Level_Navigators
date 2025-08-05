@@ -1,5 +1,7 @@
 package com.example.paidly.ui.components
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -14,6 +16,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun PaymentCard(
     reminder: PaymentReminderEntity,
@@ -34,11 +37,11 @@ fun PaymentCard(
 
     val actualColor = cardColor ?: defaultColor
 
-    val paymentDirection = when (reminder.direction) {
-        "TO_PAY" -> "To Pay"
-        "TO_RECEIVE" -> "To Receive"
-        else -> ""
-    }
+    //val paymentDirection = when (reminder.direction) {
+     //   "TO_PAY" -> "To Pay"
+     //   "TO_RECEIVE" -> "To Receive"
+     //   else -> ""
+  //  }
 
     Card(
         modifier = Modifier
@@ -63,14 +66,14 @@ fun PaymentCard(
             }
 
             Spacer(Modifier.height(8.dp))
-            Text(
-                text = "Amount: ₹${reminder.amount}",
-                style = MaterialTheme.typography.headlineSmall
-            )
+          //  Text(
+               // text = "Amount: ₹${reminder.amount}",
+               // style = MaterialTheme.typography.headlineSmall
+           // )
 
             val formattedDueDate = dueDate.format(DateTimeFormatter.ofPattern("dd MMM yyyy"))
             Text("Due: $formattedDueDate")
-            Text("Repeat: ${reminder.recurringType}")
+           // Text("Repeat: ${reminder.recurringType}")
             if (reminder.isReceived) {
                 val formattedPaidDate = reminder.paidDate?.let {
                     LocalDate.parse(it).format(DateTimeFormatter.ofPattern("dd MMM yyyy"))
@@ -79,28 +82,29 @@ fun PaymentCard(
             } else {
                 Text("Status: Pending")
             }
-            Text("Direction: $paymentDirection")
+            //Text("Direction: $paymentDirection")
         }
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-fun PaymentCardPreview() {
-    val dummyReminder = PaymentReminderEntity(
-        id = 1,
-        name = "Test Payment",
-        amount = 2500.0,
-        dueDate = LocalDate.now().plusDays(5).toString(),
-        isReceived = false,
-        status = "FUTURE",
-        personName = "John Doe",
-        month = "JULY 2025",
-        recurringType = "Monthly",
-        direction = "TO_PAY"
-    )
+//@RequiresApi(Build.VERSION_CODES.O)
+//@Preview(showBackground = true)
+//@Composable
+//fun PaymentCardPreview() {
+  //  val dummyReminder = PaymentReminderEntity(
+    //    id = 1,
+      //  name = "Test Payment",
+        //amount = 2500.0,
+        //dueDate = LocalDate.now().plusDays(5).toString(),
+        //isReceived = false,
+        //status = "FUTURE",
+       // personName = "John Doe",
+       // month = "JULY 2025",
+       // recurringType = "Monthly",
+      //  direction = "TO_PAY"
+    //)
 
-    MaterialTheme {
-        PaymentCard(reminder = dummyReminder, onClick = {})
-    }
-}
+  //  MaterialTheme {
+ //       PaymentCard(reminder = dummyReminder, onClick = {})
+ //   }
+//}

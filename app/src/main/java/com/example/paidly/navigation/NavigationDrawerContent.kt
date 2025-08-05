@@ -17,26 +17,26 @@ fun NavigationDrawerContent(
 ) {
     ModalDrawerSheet {
         Text(
-            text = "Paidly",
+            text = "Event Reminder",
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.padding(16.dp)
         )
 
         Divider()
 
-        NavigationDrawerItem(
-            label = { Text("To Pay") },
-            icon = { Icon(Icons.Default.MoneyOff, contentDescription = null) },
-            selected = false,
-            onClick = { onDestinationClicked("to_pay") }
-        )
+       // NavigationDrawerItem(
+        //    label = { Text("To Pay") },
+        //    icon = { Icon(Icons.Default.MoneyOff, contentDescription = null) },
+         //   selected = false,
+        //    onClick = { onDestinationClicked("to_pay") }
+       // )
 
-        NavigationDrawerItem(
-            label = { Text("To Receive") },
-            icon = { Icon(Icons.Default.ReceiptLong, contentDescription = null) },
-            selected = false,
-            onClick = { onDestinationClicked("to_receive") }
-        )
+      //  NavigationDrawerItem(
+      //      label = { Text("To Receive") },
+       //     icon = { Icon(Icons.Default.ReceiptLong, contentDescription = null) },
+         //   selected = false,
+         //   onClick = { onDestinationClicked("to_receive") }
+      //  )
 
         NavigationDrawerItem(
             label = { Text("History") },
